@@ -4,4 +4,5 @@ This module defines the tag names.
 
 # Configuration
 
-TODO...
+The list of tag names can be set in the `tagnames` field.
+
