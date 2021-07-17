@@ -20,7 +20,9 @@ Keybindings are configured in the `bindings` section of our `config.lua` and sup
 | `modkey`  | the mod key to use for key bindings | string | 'Mod4'      |
 | `keymaps` | the keybindings to load             | array  | {'default'} |
 
-The `keymaps` parameter expects the path to the two lua modules defining for keys and actions and searches for them first in `~/.config/awesome/config` and then in `~/.config/awesome/rc`.
+The `keymaps` field inside `config.lua`is used to load different keybinding modules.
+
+It expects a list of keymap module names and searches for them first in `~/.config/awesome/config/key_bindings` and then in `~/.config/awesome/rc/key_bindings`.
 If no folder is found, it is ignored, *without an error message*.
 All the given modules are loaded and merged together, this allows you to overload or extend the keybindings easily.
 
@@ -30,6 +32,8 @@ This configuration comes with two sets of keybindings:
 * `extra` keybindings to extend the default ones
 
 **Note:** Make sure to load the `extra` keybindings after the default ones, otherwise all the default commands won't work: `{'defaults', 'extra'}`
+
+# Custom bindings
 
 Do not alter the keybindings in the `rc` folder directly, instead put them in `$HOME/.config/awesome/config`.
 You can copy the default ones as a starting point:
