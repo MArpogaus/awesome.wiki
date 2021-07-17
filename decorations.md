@@ -4,7 +4,7 @@ This Module manages the wibars and desktop widgets.
 
 # Configuration
 
-The module is configured though the `decorations`field in `config.lua` and supports the following parameters:
+The module is configured though the `decorations` field with the following parameters:
 
 | Name                      | Description                                           | Type   | Default                     |
 |:--------------------------|:------------------------------------------------------|:------:|:----------------------------|
