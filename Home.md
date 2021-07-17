@@ -31,4 +31,5 @@ cp config.lua.tmpl config.lua
 
 The configuration file `config.lua` defines parameters like your default applications, modkeys, the look & feel of awesome, keybindings etc.
 Every parameter has a reasonable fallback value defined in `rc/defaults.lua`.
-Without any configuration it should behave like the stock awesome rc.
+
+> Without any configuration it should behave like the stock awesome rc.
