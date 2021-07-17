@@ -11,4 +11,4 @@ The module is configured though the `theme` field with the following parameters:
 | `theme`                   | theme to load                                         | string | 'default'                   |
 | `overload`                | overwrite certain theme variables                     | table  | nil                         |
 
-Themes are searched in the [awesome theme directory](https://awesomewm.org/doc/api/libraries/gears.filesystem.html#get_themes_dir), `~/.config/awesome/config/themes' and '~/.config/awesome/rc/themes'.
+Themes are searched in the [awesome theme directory](https://awesomewm.org/doc/api/libraries/gears.filesystem.html#get_themes_dir), `~/.config/awesome/config/themes` and `~/.config/awesome/rc/themes`.
