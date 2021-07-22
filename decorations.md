@@ -2,25 +2,60 @@
 
 This Module manages the wibars and desktop widgets.
 
+there are two kinds of decorations:
+
+ 1. wibar
+ 2. desktop (popups)
+ 
+
 # Configuration
 
 The module is configured though the `decorations` field with the following parameters:
 
 | Name                      | Description                                           | Type   | Default                     |
 |:--------------------------|:------------------------------------------------------|:------:|:----------------------------|
-| `desktop`                 | select desktop elements ('arcs')                      | string | nil                         |
-| `desktop_widgets_visible` | show / hide desktop widgets                           | bool   | true                        |
-| `arc_widgets`             | widgets to be added to the desktop pop up             | array  | {'cpu', 'mem', 'fs', 'vol'} |
-| `wibar`                   | select wibar configuration ('default' or 'dual')      | string | 'default'                   |
-| `wibar_widgets`           | widgets to be added to the wibar                      | array  | {'cpu', 'mem', 'fs', 'vol'} |
+| `desktop`                 | configure desktop elements ('arcs')                   | string | nil                         |
+| `wibar`                   | configure wibars ('default' or 'dual')                | string | 'default'                   |
 | `widgets_args`            | configure widgets                                     | table  | {}                          |
 
-# Widget Parameters
+## Wibar decorations
+
+The `wibar` filed expects a list of wibar decoration modules found in either `~/.config/awesome/config/decorations/wibar` or `~/.config/awesome/rc/decorations/wibar`.
+
+Optionally, a table with configuration values can be provided (i.e. `{'decoration1', ['decoration2'] = {...}}`.
+
+This configuration comes with two sets of wibar decorations: 
+
+* `default` configures the wibar similar to the stock rc.lua
+* `dual` adds an addition wibar in the bottom.
+
+Both decorations support the following configuration parameters
+
+| Name                      | Description                                           | Type   | Default                    |
+|:--------------------------|:------------------------------------------------------|:------:|:---------------------------|
+| `widgets`                 | widgets to be added to the wibar                      | array  | {wibox.widget.textclock()} |
+
+## Desktop decorations
+
+The `desktop` filed expects a list of desktop (popup) decoration modules found in either `~/.config/awesome/config/decorations/desktop` or `~/.config/awesome/rc/decorations/desktop`.
+
+Optionally, a table with configuration values can be provided as described above.
+
+This configuration comes only one desktop decoration calles `arcs` 
+
+The `arcs` decoration supports the following configuration parameters
+
+| Name                      | Description                                           | Type   | Default                    |
+|:--------------------------|:------------------------------------------------------|:------:|:---------------------------|
+| `widgets`                 | widgets to be added to the wibar                      | array  | {wibox.widget.textclock()} |
+| `visible`                 | show / hide desktop widgets                           | bool   | true                        |
+
+## Widget Parameters
 
 Some widgets (`weather`, `temp`, `net`) require additional configuration.
-The parameters for each widget are stored in the table at key `widgets_args`.
+The parameters for each widget are stored in the table under the key `widgets_args`.
 
-A example configuration is shown in the following listing:
+An example configuration is shown in the following listing:
 
 ```lua
 widgets_arg = {
